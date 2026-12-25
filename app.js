@@ -1554,8 +1554,7 @@ const booksCommand = [...document.querySelectorAll(".commands a")].find(link=>li
 function booksHrefForNode(nodeId=state.current) {
   const currentId=byId[nodeId]?nodeId:"BOGOBOT"
   const route=bookRouteByNode[currentId]
-  const from=encodeURIComponent(currentId)
-  return route?`books/${route}/?from=${from}`:`books/?from=${from}`
+  return route?`books/${route}/`:"books/"
 }
 function syncBooksCommand() {
   if(!booksCommand) return

@@ -46,13 +46,14 @@
     return `${root}?node=${encodeURIComponent(nodeId)}`
   }
 
-  function withMapOrigin(href, fromNodeId, baseHref = location.href) {
-    const nodeId = normalizeMapNodeId(fromNodeId)
-    if (!nodeId) return href
-    const url = new URL(href, baseHref)
-    if (url.origin !== location.origin || !url.pathname.includes("/books/")) return href
-    url.searchParams.set("from", nodeId)
-    return `${url.pathname}${url.search}${url.hash}`
+  // Legacy book links carried the source node in the query string.
+  // Keep the reading position and other parameters without propagating duplicates.
+  function normalizeBookLocation() {
+    const url = new URL(location.href)
+    if (!url.searchParams.has("from")) return
+    const bookOrigin = url.searchParams.get("from")
+    url.searchParams.delete("from")
+    history.replaceState({ ...history.state, bookOrigin }, "", url.href)
   }
 
   function uniqueRouteIds(value) {
@@ -102,8 +103,7 @@
     routeNodeIds: ROUTE_NODE_IDS,
     normalizeMapNodeId,
     mapDirectHref,
-    mapReturnHref,
-    withMapOrigin
+    mapReturnHref
   })
 
   if (typeof document === "undefined" || typeof localStorage === "undefined") return
@@ -263,21 +263,9 @@
     })
   }
 
-  function setupMapRouting(pageId) {
-    const params = new URLSearchParams(location.search)
-    const explicitFrom = normalizeMapNodeId(params.get("from"))
-    const fallbackNode = ROUTE_NODE_IDS[pageId] || null
-    const mapOrigin = explicitFrom || fallbackNode
-    const mapLinks = [...document.querySelectorAll("[data-books-map-link], [data-books-random-link]")]
-    mapLinks.forEach(link => armMapTransition(link))
-    if (!mapOrigin) return
-    document.querySelectorAll('a[href]').forEach(link => {
-      if (link.closest(".books-nav") || link.hasAttribute("data-books-map-link")) return
-      const rawHref = link.getAttribute("href")
-      if (!rawHref || rawHref.startsWith("#") || rawHref.startsWith("mailto:") || rawHref.startsWith("tel:")) return
-      const nextHref = withMapOrigin(rawHref, mapOrigin)
-      if (nextHref !== rawHref) link.setAttribute("href", nextHref)
-    })
+  function setupMapRouting() {
+    normalizeBookLocation()
+    document.querySelectorAll("[data-books-map-link], [data-books-random-link]").forEach(armMapTransition)
   }
 
   function setBooksMobileMenu(open, { returnFocus = true } = {}) {
@@ -515,7 +503,7 @@
 
   let state = readProgressState()
   const pageId = document.documentElement.dataset.bookRouteId
-  setupMapRouting(pageId)
+  setupMapRouting()
   setupBooksMobileMenu()
   setupBooksSearchPalette()
   setupBooksSignalControl()
