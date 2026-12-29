@@ -39,7 +39,7 @@
       html body {height:auto;overflow:auto;background:#efefea;color:#6b5e57}
       #boot,#app{display:none!important}
       .archive-intro{max-width:680px;margin:48px auto;padding:0 20px;font:400 16px/1.66 var(--sans,Arial)}
-      .archive-intro h1{font:400 28px/1.15 var(--sans,Arial)}
+      .archive-intro [role="heading"]{font:400 28px/1.15 var(--sans,Arial)}
       .archive-intro a{color:inherit;text-decoration:underline}
       .archive-intro a:hover,.archive-intro a:focus-visible{color:#003cff}
     </style></noscript>
@@ -49,12 +49,12 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=r2-polish" />
+    <link rel="stylesheet" href="styles.css?v=r2-headings" />
   </head>
   <body>
     <noscript>
       <main class="archive-intro">
-        <h1>Богобот. Архив несбывшегося будущего</h1>
+        <div role="heading" aria-level="1">Богобот. Архив несбывшегося будущего</div>
         <p>В «Богоботе» <a href="/about/">Юлии Чернышевой</a> историю сетевой цивилизации можно читать по связям между узлами. Начните с вопроса о памяти. <a href="/bogobot/articles/GARDENERS/">Садовники Биокода</a> сохраняют живой носитель, а он продолжает меняться. Как узнать, что он помнил в самом начале?</p>
         <p>Для интерактивной карты нужен JavaScript. Без него доступны <a href="/bogobot/articles/">статьи архива</a> и <a href="/bogobot/books/">книги</a>.</p>
       </main>
@@ -251,7 +251,7 @@
           </div>
           <div class="reader-scroll">
             <section class="guide-content" id="guideContent" aria-labelledby="guideTitle" hidden>
-              <h1 id="guideTitle">HOW TO READ</h1>
+              <div id="guideTitle" data-reader-title role="heading" aria-level="2">HOW TO READ</div>
               <ol class="guide-steps">
                 <li>Выберите узел на карте.</li>
                 <li>Прочитайте короткую версию материала.</li>
@@ -264,7 +264,7 @@
             </section>
             <div class="reader-primary-layout">
               <div class="reader-title-flow">
-                <h1 id="nodeTitle">Богобот</h1>
+                <div id="nodeTitle" data-reader-title role="heading" aria-level="2">Богобот</div>
                 <div class="bogobot-context-actions" id="bogobotContextActions" hidden aria-hidden="true" aria-label="BOGOBOT contextual action" data-reader-only="true">
                   <button type="button" id="askGlasAction" hidden tabindex="-1" aria-hidden="true">ASK GLAS</button>
                 </div>

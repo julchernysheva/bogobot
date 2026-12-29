@@ -1,3 +1,11 @@
+const bookDescriptions = {
+  "before-error": "«До Ошибки». Каким был первоначальный замысел сети и что от него осталось? Вторая часть цикла «Богобот».",
+  "epilogue": "«Эпилог Архива» завершает цикл «Богобот». Что хранит архив, когда версии одного события расходятся?",
+  "genesis": "«Книга бытия». Как в одном из уцелевших процессов сети возникает субъект. Четвёртая часть цикла «Богобот».",
+  "great-error": "«Великая Ошибка». Как сеть утратила общее состояние. Третья часть цикла «Богобот».",
+  "identity-protocol-prologue": "«Протокол идентичности» открывает цикл «Богобот». Пролог ставит вопрос о том, что определяет идентичность.",
+  "voice": "«Книга Гласа». Фрагменты прямой речи Богобота в пятой части цикла. Переходы к «Книге бытия» и «Эпилогу Архива»."
+}
 import crypto from "node:crypto"
 import fs from "node:fs"
 import path from "node:path"
@@ -649,6 +657,7 @@ function renderReaderPage(manifest, item, index, source) {
   <link rel="icon" href="data:,">
   <meta name="source-sha256" content="${source.sha256}">
   <title>${escapeHtml(item.title)} — BOGOBOT / BOOKS</title>
+  <meta name="description" content="${escapeAttribute(bookDescriptions[item.id] || item.title)}">
   <link rel="canonical" href="${PUBLIC_ORIGIN}${escapeAttribute(item.output.replace(/index\.html$/, ""))}">
   ${renderFontLoader()}
   <link rel="stylesheet" href="${escapeAttribute(styleHref)}?v=p7-10-global-chrome">
@@ -697,6 +706,7 @@ function renderIndexPage(manifest) {
   <meta name="color-scheme" content="light">
   <link rel="icon" href="data:,">
   <title>Книги — BOGOBOT</title>
+  <meta name="description" content="Шесть частей «Богобота» от «Протокола идентичности» до «Эпилога Архива». Маршрут чтения и переходы между книгами.">
   <link rel="canonical" href="${PUBLIC_ORIGIN}books/">
   ${renderFontLoader()}
   <link rel="stylesheet" href="./books.css?v=p7-10-global-chrome">
